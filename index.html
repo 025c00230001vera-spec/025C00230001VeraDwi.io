@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SI Rawat Inap - Manajemen Rumah Sakit</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-hospital-user"></i>
+            <span>SI Rawat Inap</span>
+        </div>
+        <nav>
+            <a href="#" class="nav-link active" data-target="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+            <a href="#" class="nav-link" data-target="pasien-masuk"><i class="fas fa-user-ingres"></i> Pasien Masuk</a>
+            <a href="#" class="nav-link" data-target="pasien-keluar"><i class="fas fa-user-check"></i> Pasien Keluar</a>
+            <a href="#" class="nav-link" data-target="layanan"><i class="fas fa-hand-holding-medical"></i> Layanan</a>
+            <a href="#" class="nav-link" data-target="laporan"><i class="fas fa-file-medical-alt"></i> Laporan Detail</a>
+        </nav>
+        <div class="user-info">
+            <p><i class="fas fa-user-circle"></i> Admin: <span id="op-name">Budi Santoso</span></p>
+        </div>
+    </div>
+
+    <main class="content">
+        <header>
+            <h2 id="content-title">Dashboard Analitik</h2>
+            <div class="date-now" id="current-date"></div>
+        </header>
+
+        <section id="dashboard" class="view active">
+            <div class="stats-grid">
+                <div class="card card-blue">
+                    <i class="fas fa-users"></i>
+                    <div class="info">
+                        <h3>Total Pasien</h3>
+                        <p id="stat-pasien">2</p>
+                    </div>
+                </div>
+                <div class="card card-green">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <div class="info">
+                        <h3>Total Pendapatan</h3>
+                        <p id="stat-pendapatan">Rp 2.400.000</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <h3><i class="fas fa-chart-bar"></i> Statistik Pelayanan (Query Source 4)</h3>
+                <table id="table-stats">
+                    <thead>
+                        <tr>
+                            <th>Nama Pelayanan</th>
+                            <th>Jumlah Pasien</th>
+                            <th>Total Pendapatan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="body-stats"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="pasien-masuk" class="view">
+            <div class="table-container">
+                <h3>Data Pasien Masuk (tb_pasien_masuk)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No Reg</th>
+                            <th>Nama</th>
+                            <th>Umur/Sex</th>
+                            <th>Diagnosa</th>
+                            <th>Tgl Masuk</th>
+                            <th>Penjamin</th>
+                        </tr>
+                    </thead>
+                    <tbody id="body-pasien-masuk"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="pasien-keluar" class="view">
+            <div class="table-container">
+                <h3>Transaksi Pasien Keluar (tb_pasien_keluar)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode Keluar</th>
+                            <th>No Reg</th>
+                            <th>Tgl Keluar</th>
+                            <th>Lama Inap</th>
+                            <th>Total Biaya</th>
+                        </tr>
+                    </thead>
+                    <tbody id="body-pasien-keluar"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="layanan" class="view">
+            <div class="table-container">
+                <h3>Master Biaya Pelayanan (tb_biaya_pelayanan)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kode</th>
+                            <th>Nama Layanan</th>
+                            <th>Biaya</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="body-layanan"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="laporan" class="view">
+            <div class="table-container">
+                <h3>Laporan Rekam Medis Lengkap (Query Source 6)</h3>
+                <div class="table-responsive">
+                    <table id="table-laporan-lengkap">
+                        <thead>
+                            <tr>
+                                <th>Nama Pasien</th>
+                                <th>Diagnosa</th>
+                                <th>Masuk</th>
+                                <th>Keluar</th>
+                                <th>Lama</th>
+                                <th>Layanan</th>
+                                <th>Total</th>
+                                <th>Operator</th>
+                            </tr>
+                        </thead>
+                        <tbody id="body-laporan-lengkap"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
